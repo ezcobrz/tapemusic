@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TapeMusic v2</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--mint:#65ffd1;--pink:#ff69ae;--border:#303440;--muted:#a2a8b8;--mono:'Courier New',monospace}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#15182666,transparent 70%),#090b11;color:#f5f7ff;font:15px Arial,Helvetica,sans-serif;min-height:100vh}main{width:min(960px,92%);margin:auto;padding:36px 0 44px}header,.brand,button,form,.input,.compare,.controls,.actions,.volume,.number,.meta,.meta b,.time,.heading,h2,.stats,#stats,.stats div{display:flex;align-items:center}header,.heading{justify-content:space-between}header{margin-bottom:39px}.brand{font-size:29px;font-weight:750;letter-spacing:-1.5px;gap:11px}.brand svg{width:44px;height:35px;color:var(--mint)}.brand span{font:700 13px var(--mono);color:var(--mint);background:#13332f;border:1px solid #22544b;padding:3px 6px;border-radius:6px;letter-spacing:0;margin-left:-3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}i{display:inline-flex}button,input{font:inherit;color:inherit}button{cursor:pointer;justify-content:center;gap:9px;white-space:nowrap;font-weight:600;background:linear-gradient(#212531,#1a1d27);border:1px solid #353a48;padding:0 17px;height:43px;border-radius:10px;box-shadow:0 2px 3px #0003;transition:.15s}button:hover{filter:brightness(1.22);border-color:#646c81}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{cursor:default;filter:none;transform:none}.subtle{background:#141720;color:#d0d4df;height:39px;font-size:14px;font-weight:500}.subtle svg{width:17px}form{gap:12px;margin-bottom:21px}label,.compare{font-size:15px;color:#bec3d0;font-weight:500}label{margin-right:3px}.input{border:1px solid #373b49;border-radius:10px;background:#0e1018;height:48px;max-width:221px;flex:1;padding:0 16px;gap:7px;font:700 19px var(--mono);min-width:0}.input span{color:#828b9e}.input:focus-within{border-color:var(--mint)}#token{width:100%;min-width:0;background:none;border:0;outline:0}.mint{background:var(--mint);color:#071713;border:0;font-weight:bold;box-shadow:0 0 18px #60ffcf10}#generate{height:48px;padding:0 23px;font-size:16px}.compare{margin-left:auto;gap:10px;color:var(--muted)}.compare button{font:700 15px var(--mono);border-radius:22px;background:#151822;height:36px;padding:0 15px}.compare button:first-child{margin-left:4px}.compare button.active{border-color:#337567;color:var(--mint);background:#122826}
+.machine{background:linear-gradient(120deg,#242835,#191c26 42%,#20242e);border:1px solid #3a3f4c;border-radius:24px;box-shadow:0 13px 30px #0004,inset 0 1px #ffffff10;padding:15px 15px 0}.screen{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:#070b11;box-shadow:0 0 0 2px #090a10,0 3px 1px #ffffff19;height:283px}.screen:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 24px #0008;pointer-events:none}canvas{width:100%;height:100%;position:absolute;z-index:-1}.info{position:absolute;left:4%;top:17%;text-shadow:0 2px 9px #060913}.number{gap:15px;color:var(--mint)}.number strong{font:700 27px var(--mono);letter-spacing:-1px}#mode{font:700 11px var(--mono);letter-spacing:1.35px;border:1px solid #39665e;border-radius:5px;padding:4px 8px;background:#102925}#mode.remixed{color:var(--pink);border-color:#783153;background:#341929}h1{font-size:clamp(46px,6.3vw,68px);letter-spacing:-.056em;margin:10px 0 18px;line-height:1.06}.meta,.meta b{gap:8px}.meta{font-size:17px;color:#c5c9d6}.meta b{color:var(--pink);font:700 19px var(--mono)}.meta b svg{width:22px;height:23px}.meta em{height:17px;border-right:1px solid #484c59;margin:0 9px}.time{position:absolute;left:4%;right:4%;bottom:24px;gap:16px;font:14px var(--mono);color:#c3c9d5}.time span:first-child{color:var(--mint)}input[type=range]{appearance:none;cursor:pointer;flex:1;background:transparent;margin:0;min-width:0;height:22px}input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--mint) var(--value,0%),#404552 var(--value,0%))}input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--mint);width:13px;height:13px;border-radius:50%;margin-top:-4px;box-shadow:0 0 10px #65ffd155}input[type=range]::-moz-range-track{background:#404552;height:5px}input[type=range]::-moz-range-progress{background:var(--mint);height:5px}input[type=range]::-moz-range-thumb{background:var(--mint);border:none}
+.controls{height:100px;padding:0 17px;gap:20px}#play{width:62px;height:62px;border-radius:50%;box-shadow:0 0 22px #65ffd124}#play svg{width:29px;height:29px;fill:currentColor}#restart,#mute,#original{border:0;box-shadow:none;background:none;padding:0;color:#cbd0dd}#restart,#mute{width:32px}#restart svg,#mute svg{width:23px;height:23px}.volume{border-left:1px solid #383c4a;padding-left:22px;height:28px;gap:11px}.volume input{width:104px}.actions{margin-left:auto;gap:12px}.actions button{background:#282c38;border-color:#414655;font-size:14px}.actions svg{width:18px}
+.remix{margin:31px 0 26px}.heading{margin-bottom:15px}h2{margin:0;gap:10px;font-size:19px;letter-spacing:-.45px}h2 svg{color:var(--mint);width:22px;height:22px}#original{font-size:14px;height:28px;color:var(--mint);font-weight:500;gap:7px}#original:disabled{color:#9299aa}#original svg{width:16px}#styles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}#styles button{position:relative;height:107px;flex-direction:column;gap:11px;font-size:15px;border-radius:14px;background:linear-gradient(#1a1e29,#141721);border-color:#303441}#styles svg{width:39px;height:39px;stroke-width:2.3;color:var(--color);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--color) 24%,transparent))}#styles button[aria-pressed=true]{background:linear-gradient(#321e33,#251726);border-color:var(--pink);color:#ff86bc;box-shadow:inset 0 0 18px #ff58ad0b}#styles button[aria-pressed=true]:after{content:'';width:7px;height:7px;background:var(--pink);border-radius:50%;position:absolute;top:12px;right:12px;box-shadow:0 0 9px var(--pink)}.stats{background:#11141d;border:1px solid #282d39;padding:21px 26px;border-radius:14px}.stats h2{font-size:16px;min-width:173px}.stats h2 svg{color:#98a4bb}#stats{flex:1}.stats div div{gap:8px;font-size:14px;justify-content:center;color:var(--muted);border-left:1px solid #303441;flex:1}.stats b{font:700 17px var(--mono);color:#f1f3fb}#error:not(:empty){padding:10px 0 17px;color:#ff92b4}#toast:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272e3a;border:1px solid #424e59;padding:12px 20px;border-radius:10px;text-align:center;z-index:5}
+@media(max-width:800px){.stats h2{min-width:142px}.stats{padding:18px 12px}.stats div div{flex-direction:column-reverse;gap:4px}.compare{font-size:0;gap:6px}.controls{padding:0 7px;gap:12px}.volume{padding-left:12px}.volume input{width:72px}#styles{gap:8px}}
+@media(max-width:650px){main{padding:22px 0;width:92%}header{margin-bottom:26px}.brand{font-size:24px;gap:8px}.brand svg{width:36px}.brand span{font-size:11px}.subtle{font-size:12px;height:34px;padding:0 10px;gap:6px}form{flex-wrap:wrap;gap:9px;margin-bottom:15px}label{font-size:14px}.input{max-width:none;height:43px;padding:0 10px;gap:3px;font-size:17px}#generate{height:43px;font-size:14px;padding:0 13px;gap:6px}.compare{width:100%;font-size:13px;gap:8px;margin-top:5px}.compare button{font-size:13px;height:30px;padding:0 13px}.machine{padding:9px 9px 0;border-radius:19px}.screen{height:288px}.info{left:6%;top:8%}.number strong{font-size:21px}#mode{font-size:9px}h1{font-size:42px;margin:6px 0 10px}.meta,.meta b{font-size:14px;gap:5px}.meta svg,.meta b svg{width:17px;height:17px}.time{bottom:12px;font-size:12px;gap:10px;left:6%;right:6%}.controls{height:78px;gap:8px;padding:0 4px}#play{height:49px;width:49px;padding:0}#play svg{width:24px}.volume{border:none;padding:0;gap:4px;flex:1}.volume input{width:40px;max-width:85px}#mute,#restart{width:26px}#mute svg,#restart svg{width:19px}.actions{gap:6px}.actions button{font-size:12px;height:37px;padding:0 9px;gap:5px}#copy span{display:none}.remix{margin:24px 0 18px}h2{font-size:17px}#original{font-size:12px}.heading{margin-bottom:10px}#styles{grid-template-columns:repeat(3,1fr)}#styles button{height:84px;font-size:13px;gap:7px}#styles svg{height:32px;width:32px}.stats{display:block;padding:15px 8px}.stats h2{margin:0 0 15px 8px;font-size:15px}.stats div div{font-size:11px}.stats div div:first-child{border:0}.stats b{font-size:15px}}
+@media(max-width:400px){.subtle span{font-size:0}.subtle span:after{content:'HTML';font-size:12px}.volume input{display:none}.controls{gap:6px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 46 34" aria-hidden="true"><rect x="2" y="2" width="42" height="30" rx="6" stroke-width="3"/><rect x="9" y="8" width="28" height="11" rx="5.5"/><circle cx="15" cy="13.5" r="2"/><circle cx="31" cy="13.5" r="2"/><path d="M10 31l3-7h20l3 7"/></svg>TapeMusic<span>v2</span></div><button id="html" class="subtle" aria-label="Download standalone HTML"><i data-icon="download"></i><span>Standalone HTML</span></button></header>
+<form><label for="token">Token ID</label><div class="input"><span>#</span><input id="token" value="990" inputmode="numeric" autocomplete="off" aria-label="Token ID"></div><button class="mint" id="generate"><i data-icon="wave"></i>Generate</button><div class="compare">Compare <button type="button" data-id="990">#990</button><button type="button" data-id="965">#965</button></div></form>
+<div role="alert" id="error"></div>
+<section class="machine"><div class="screen"><canvas></canvas><div class="info" aria-live="polite"><div class="number"><strong id="number"></strong><span id="mode"></span></div><h1></h1><div class="meta"><b><i data-icon="tempo"></i><span id="tempo"></span> BPM</b><em></em><i data-icon="note"></i><span id="key"></span></div></div>
+<div class="time"><span id="elapsed">0:00</span><input type="range" id="seek" value="0" min="0" step=".01" aria-label="Seek"><span id="duration"></span></div></div>
+<div class="controls"><button id="play" class="mint" aria-label="Play"></button><button id="restart" aria-label="Restart" title="Restart"><i data-icon="restart"></i></button><div class="volume"><button id="mute" aria-label="Mute"></button><input aria-label="Volume" type="range" id="volume" value="72"></div><div class="actions"><button id="wav"><i data-icon="download"></i>WAV</button><button id="copy" aria-label="Copy token link"><i data-icon="link"></i><span>Copy link</span></button></div></div></section>
+<section class="remix"><div class="heading"><h2><i data-icon="sliders"></i>Remix style</h2><button id="original"><i data-icon="restore"></i>Restore original</button></div><div id="styles"></div></section>
+<section class="stats"><h2><i data-icon="cpu"></i>Circuit stats</h2><div id="stats"></div></section>
+</main><div id="toast" role="status"></div><script>const fixtures={990:'VEFQTkVUAQAAAAARAAAACQAAAAoAAAoAAAACAAACAAAAEwAAFAAAAAIAAAoAAAAVAAAWAAAAEgAAFwAAABIAABIAAAAWAAAZAAAAFQAAGgAAABUAABsAAAALAAALAAAAAwAAAwAAAB0AAB4AAAADAAALAAAAHwAAIAAAABsAACEAAAAhAAAiAAAAGwAAIgAAAAwAAAwAAAAEAAAEAAAAJQAAJgAAAAQAAAwAAAAnAAAoAAAAHwAAJAAAACkAACoAAAApAAArAAAAKgAAKwAAAB8AACcAAAAoAAAuAAAAIAAAKAAAACcAADAAAAAbAAAxAAAALwAAMgAAAAUAAA0AAAABAAANAAAAAQAABQAAADUAADYAAAA0AAA3AAAAMwAAOAAAADMAADkAAAA4AAA5AAAAAQAADgAAAAYAAAYAAAA8AAA9AAAANwAAPgAAAAYAAA4AAAA0AABAAAAAPgAAQQAAAD8AAEIAAAAzAABCAAAAQwAARAAAAD4AAEUAAAA+AABAAAAANwAARwAAAAEAAEgAAAA6AABJAAAABwAADwAAAA8AAEsAAAAHAABLAAAATAAATQAAAEMAAE4AAABCAABOAAAARQAAUAAAAE8AAFEAAABQAABQAAAAMwAAUwAAAEsAAE8AAABUAABVAAAACAAAEAAAABAAAFcAAAABAAAIAAAAWAAAWQAAAFcAAFoAAABLAABbAAAAVgAAXAAAAEsAAFYAAABbAABeAAAACQAAEQAAAAkAAGAAAAARAABgAAAAYQAAYgAAAFcAAGMAAABLAABkAAAAVgAAZQAAAFoAAGMAAABjAABnAAAAWgAAZwAAAGgAAGkAAABdAABqAAAAAQAAZwAAAF0AAGwAAAAYAAAcAAAAIwAAJAAAACwAAC0AAAA6AAA7AAAARgAASgAAAFIAAFQAAABdAABfAAAAZgAAawAAAGAAAG0=',965:'VEFQTkVUAQAAAAARAAAACQAAAAoAABIAAAABAAASAAAAAQAACgAAABQAABUAAAATAAAWAAAAAgAAFwAAAAIAABMAAAAWAAAZAAAAAQAAGgAAABsAABMAAAADAAALAAAAAwAAHQAAAAsAAB0AAAAeAAAfAAAAGwAAIAAAABsAACEAAAAgAAAaAAAABAAADAAAAAwAACQAAAAfAAAaAAAABAAAJAAAAB4AACcAAAABAAAoAAAAJgAAKQAAACUAACoAAAAlAAArAAAAJwAAJQAAAB4AACYAAAAtAAAuAAAABQAADQAAAAUAADAAAAANAAAwAAAAMQAAMgAAADMAACsAAAAzAAA0AAAAKwAANAAAAAYAAA4AAAAGAAA3AAAADgAANwAAADgAADkAAAAyAAA6AAAAAQAAOwAAADYAADwAAAAyAAA5AAAAOAAAPgAAADEAADgAAAA5AABAAAAAKwAAQQAAAD8AAEIAAAA5AABDAAAABwAADwAAAAcAAEUAAAAPAABFAAAARgAARwAAAD8AAEgAAABCAABJAAAAQgAASgAAAD8AAEcAAABGAABMAAAAQQAARgAAAEcAAE4AAAArAABPAAAATQAAUAAAAEcAAFEAAAAIAAAQAAAAEAAAUwAAAAgAAFMAAABGAABVAAAAVAAAVgAAAEcAAFQAAABVAABYAAAAPwAAWQAAAFcAAFoAAABBAABXAAAAWQAAXAAAACsAAF0AAABbAABeAAAAVAAAXwAAAFQAAFUAAABNAABhAAAAAQAAYgAAAFAAAGMAAAAJAAARAAAACQAAZQAAABEAAGUAAABmAABnAAAAAQAAaAAAAF8AAGkAAABbAABoAAAAAQAAawAAAF4AAGwAAAAYAAAcAAAAIgAAIwAAACwAAC8AAAA1AAA2AAAAPQAARAAAAEsAAFIAAABgAABkAAAAagAAbQAAAGcAAGo='};
+const root='https://nft.taperelay.com/tct1/', contract='eip155:196/erc721:0x0e91460d6823c711643e650a9a4c0cc21de41614/'
+async function retrieve(path){
+ const response=await fetch(root+path,{signal:AbortSignal.timeout(8000)})
+ if(!response.ok)throw Error(`Source returned ${response.status}`)
+ return response
+}
+function parse(bytes){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length)
+ if(bytes.length<16||view.getUint32(0)!==0x5441504e||view.getUint32(4)!==0x45540100)throw Error('Invalid TAPNET header')
+ const inputs=view.getUint32(8),outputs=view.getUint32(12),edges=[]
+ let nand=0,latch=0,pos=16
+ while(pos<bytes.length){
+ const op=bytes[pos++],target=inputs+2+nand+latch
+ if(op>1||pos+(op?3:6)>bytes.length)throw Error('Invalid gate record')
+ op?latch++:nand++
+ for(let pin=0;pin<(op?1:2);pin++,pos+=3)edges.push([bytes[pos]*65536+view.getUint16(pos+1),target,op])
+ }
+ if(!edges.length||edges.some(([source])=>source>=inputs+2+nand+latch))throw Error('Invalid signal ID')
+ return {inputs,outputs,nand,latch,edges}
+}
+async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('')}
+async function verify(id,{tap,data}){
+ if(tap?.id!==contract+id||tap.state!=='revealed')throw Error('Incorrect ID or unrevealed token')
+ const hash=tap.netlist.sha256.replace(/^0x/,'').toLowerCase()
+ if(!/^[a-f0-9]{64}$/.test(hash))throw Error('Invalid metadata hash')
+ const bytes=data?Uint8Array.from(atob(data),char=>char.charCodeAt(0)):new Uint8Array(await (await retrieve('net/'+hash+'.tapnet')).arrayBuffer())
+ if(await digest(bytes)!==hash)throw Error('SHA-256 mismatch')
+ return {graph:parse(bytes),sample:{tap:{id:tap.id,state:tap.state,netlist:{sha256:hash}},data:data||btoa(Array.from(bytes,byte=>String.fromCharCode(byte)).join(''))}}
+}
+async function lookup(id,sample){return verify(id,sample||await (await retrieve('1ac12328e579f247b66594163f0fcd833d08c3d15304f4ea4c7237c5390ad1a8/'+id)).json())}
+const embedded={};
+async function load(id){
+ if(fixtures[id])return {graph:parse(Uint8Array.from(atob(fixtures[id]),char=>char.charCodeAt(0)))}
+ return lookup(id,embedded[id])
+}
+function validId(value){return /^(0|[1-9]\d{0,14})$/.test(value)}
+
+const styles=['Rock','Classical','EDM','Lo-fi','Cyberpunk','Jazz'],rate=32000
+function score(id,graph,remix){
+ let hash=17
+ const motif=Array(16).fill(0)
+ graph.edges.forEach(([source,target,op],index)=>{
+  hash=Math.imul(hash^source^target<<9^op<<24,16777619)>>>0
+  motif[index%16]=(motif[index%16]*3+source+target*2+op)%5
+ })
+ const seed=Math.imul(hash^Number(id),2654435761)>>>0,original=({990:4,965:3})[id]??seed%6,style=remix??original
+ const bpm=[158,96,126,76,132,146][style]+(style===original&&fixtures[id]?0:(seed>>>9)%13-6)
+ const key=(seed>>>16)%12,beats=style===1?3:4,beat=60/bpm
+ return {style,original,seed,motif,key,beats,bpm,beat,duration:beat*beats*16}
+}
+function render(song){
+ const {style,seed,motif,key,beat,beats,duration}=song,track=new Float32Array(Math.round(rate*duration)),tau=Math.PI*2,sin=Math.sin,exp=Math.exp
+ let state=seed,shade=.65+(seed%79)/100
+ function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/2147483648-1}
+ function note(kind,start,pitch,length,level){
+  const offset=Math.round(start*beat*rate),seconds=length*beat,count=Math.round(seconds*rate),freq=440*2**((pitch-69)/12),speed=tau*freq
+  let prev=0,low=0
+  for(let index=0;index<count;index++){
+   const time=index/rate,phase=speed*time,part=time/seconds
+   let sample=0,env=Math.min(1,time*400,(seconds-time)*70)
+   switch(kind){
+    case 'kick':sample=sin(285*time+8*(1-exp(-65*time)))*exp(-8*time)+random()*.19*exp(-180*time);break
+    case 'snare':sample=(random()*.8+sin(1140*time)*.4)*exp(-17*time);break
+    case 'hat':case 'ride':{const noise=random();sample=(noise-prev)*.5;prev=noise;if(kind==='ride')sample+=.2*sin(19532*time)+.18*sin(25444*time);sample*=exp(-(kind==='hat'?44:6)*time);break}
+    case 'guitar':{const string=phase*1.498;sample=Math.tanh(3*shade*(sin(phase)+sin(string)+.6*sin(phase*2.003)+.35*sin(string*3)+.22*sin(phase*4.01)+.1*random()*exp(-25*time)))*exp(-part*1.1);break}
+    case 'piano':sample=(sin(phase)+.48*sin(phase*1.0017)+.43*sin(phase*2.001)*exp(-2*time)+.21*shade*sin(phase*3.006)*exp(-4*time)+.13*sin(phase*5.02)*exp(-10*time))*exp(-2.2*time)*(1-part);break
+    case 'pad':sample=(phase/tau%1+phase*1.008/tau%1+phase*.994/tau%1-1.5)*Math.min(1,part*2.6);break
+    case 'acid':sample=Math.tanh(2*sin(phase+shade*3*sin(phase*2)*exp(-13*time)))*(1-part*.65);break
+    case 'metal':sample=sin(phase+5*shade*sin(phase*2.71)*exp(-5*time))*exp(-6*time);break
+    case 'rhodes':sample=sin(phase+.012*phase*sin(9*time)*.13+shade*.65*sin(phase*2)*exp(-5*time))*exp(-1.7*time)*(1-part);break
+    case 'pluck':sample=(sin(phase)+.5*sin(phase*2)*exp(-6*time)+.23*sin(phase*3))*exp(-3.3*time);break
+    case 'reed':sample=(sin(phase+.08*sin(34*time))+.45*sin(phase*2)+.26*shade*sin(phase*3))*Math.min(1,time*36)*(1-part*.5);break
+    default:sample=sin(phase)+.19*sin(phase*2)
+   }
+   track[(offset+index)%track.length]+=sample*level*env
+  }
+ }
+ const roots=[[0,3,5,-2],[0,-5,-2,-7],[0,-4,3,-2],[0,5,-2,3],[0,0,1,-2],[2,7,0,9]][style]
+ for(let bar=0;bar<16;bar++){
+  const base=bar*beats,root=36+key+roots[bar%4]+(bar>=8&&bar<12?5:0),variation=(bar+(seed>>>8))%4
+  const hit=(kind,at,vol=1)=>note(kind,base+at,0,kind==='ride'?1.35:.6,vol)
+  const play=(kind,at,interval,len,vol)=>note(kind,base+at,root+interval,len,vol)
+  const tune=(step,scale=[0,3,5,7,10])=>scale[motif[(bar%2)*8+step%8]]
+  const chord=(kind,at,intervals,len,vol)=>intervals.forEach((pitch,index)=>play(kind,at+.009*index,pitch,len,vol))
+  if(style===0){
+   for(const at of [0,.75,2,2.5,3.5])hit('kick',at,.8)
+   for(const at of [1,3])hit('snare',at,.85)
+   for(let step=0;step<8;step++)hit('hat',step/2,.25)
+   hit('ride',0,.25)
+   for(const at of (variation===0?[0,.5,1,1.75,2.5,3]:[0,.75,1.5,2,2.5,3.5])){play('guitar',at,at===3.5?5:0,at===0?.69:.39,.49);play('bass',at,-12,.44,.36)}
+   for(let step=0;step<4;step++)play('reed',step,24+tune(step),.79,.14)
+  }else if(style===1){
+   play('piano',0,-5,2.9,.56)
+   for(const at of [1,2])chord('piano',at,[7,12,bar%4===3?16:15],1.12,.21)
+   for(let step=0;step<6;step++)if(step!==5||variation)play('piano',step/2,24+tune(step,[0,2,3,7,12]),1.65,step%2?.23:.34)
+  }else if(style===2){
+   for(let step=0;step<4;step++){
+    hit('kick',step,1);hit('hat',step+.5,.34);if(step%2)hit('snare',step,.42)
+    chord('pad',step,[12,15,19,26],.98,.165);play('bass',step+.41,0,.57,.56)
+    for(let sub=0;sub<2;sub++)play('acid',step+sub*.5,24+tune(step*2+sub),.35,.19)
+   }
+  }else if(style===3){
+   for(const at of [0,1.64,2.6,...(variation===1?[3.8]:[])])hit('kick',at,.65)
+   for(const at of [1.045,3.04])hit('snare',at,.34)
+   for(let step=0;step<4;step++){hit('hat',step,.09);hit('hat',step+.61,.14)}
+   for(const at of [0,2.62])chord('rhodes',at,[12,15,19,22,26],2.6,.21)
+   play('bass',0,0,1.73,.42);play('bass',2,7,1.2,.3)
+   for(const step of [0,1,3,6])play('rhodes',Math.floor(step/2)+step%2*.61,24+tune(step),1.55,.25)
+  }else if(style===4){
+   for(const at of [0,.75,1.5,2.75,3.25])hit('kick',at,.84)
+   hit('snare',2,.78);play('metal',0,31,1,.23)
+   for(let step=0;step<16;step++){
+    if(step%3!==1)hit('hat',step/4,step%2?.08:.18)
+    if([0,1,3,6,7,8,10,11,13,14].includes(step))play('acid',step/4,step%3?0:-12,.22,.46)
+    if(step%2===0)play('metal',step/4,24+tune(step/2,[0,1,5,7,12]),.79,.21)
+   }
+   play('bass',0,-12,3.92,.31);if(variation===2)play('pad',2,6,1.9,.16)
+  }else{
+   for(let step=0;step<4;step++){
+    play('pluck',step,[0,bar%4===0?3:4,7,variation?10:9][step],.98,.55);hit('ride',step,.16)
+    if(step%2){hit('ride',step+.67,.1);hit('snare',step,.15)}
+   }
+   for(const at of [.67,2,3.67])chord('piano',at,[bar%4===0?15:16,19,bar%4===2?23:22,26],.7,.14)
+   for(const step of [0,1,2,5,6])play('reed',Math.floor(step/2)+step%2*.67,24+tune(step,[0,2,5,7,9]),step%2?.29:.58,.23)
+  }
+ }
+ let low=0
+ for(let index=0;index<track.length;index++){
+  if(style===3){low+=.29*(track[index]-low);track[index]=low+.013*random()}
+  if(index>rate*.3)track[index]+=.105*track[index-rate*.3]
+  track[index]=Math.tanh(track[index]*1.36)*.93
+ }
+ return track
+}
+function wav(track){
+ const buffer=new ArrayBuffer(44+track.length*2),view=new DataView(buffer)
+ for(const [offset,text] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let index=0;index<text.length;index++)view.setUint8(offset+index,text.charCodeAt(index))
+ for(const [offset,value] of [[4,buffer.byteLength-8],[16,16],[24,rate],[28,rate*2],[40,track.length*2]])view.setUint32(offset,value,true)
+ for(const [offset,value] of [[20,1],[22,1],[32,2],[34,16]])view.setUint16(offset,value,true)
+ track.forEach((value,index)=>view.setInt16(44+index*2,value*32767,true))
+ return buffer
+}
+
+const $=selector=>document.querySelector(selector),all=selector=>document.querySelectorAll(selector)
+const icons={download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',wave:'M2 12h2m3-5v10m5-14v18m5-14v10m3-5h2',tempo:'M10 3h4l5 18H5zM8 16h8M12 16l8-12',note:'M9 17V6l11-3v11M9 17a3 3 0 1 1-3-3h3m11 0a3 3 0 1 1-3-3h3',restart:'M4 5v6h6M4 11a8 8 0 1 1 1 6',restore:'M4 5v6h6M4 11a8 8 0 1 1 1 6',link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',play:'M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z',pause:'M6 4h4v16H6zM15 4h4v16h-4z',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',mute:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5'}
+const art=[
+ ['#ff866c','M28 15l11-11 4 4-11 11-5 5c4 5 0 10-4 9-3 0-3 6-6 8-6 5-18-6-13-13 3-4 8-2 9-7 1-5 5-7 10-4l5-2ZM17 27l17-17M12 29l6 6M35 5l2 2m3 5 2 2M17 20l3 3'],
+ ['#b19aff','M4 9h40v30H4zM10 9v17h5V9m6 0v17h5V9m7 0v17h5V9M12.5 26v13M23.5 26v13M35.5 26v13'],
+ ['#67d8ff','M28 3 8 27h14l-3 17 21-26H26z'],
+ ['#f5bf79','M6 19h29v8q0 13-14 13h-1Q6 40 6 27zM35 21h4c9 0 6 12-5 12M5 43h32M13 13c4-4-5-5 0-10M21 13c4-4-5-5 0-10M29 13c4-4-5-5 0-10'],
+ ['#ff68b5','M7 18l4-8 8-5h10l8 5 4 8v12l-7 4-2 8H16l-2-8-7-4zM11 20l10 3-2 5h-5zM37 20l-10 3 2 5h5zM21 42v-6m6 6v-6m-4-5 1-2 1 2M7 18H3v9h4m34-9h4v9h-4M24 5v7'],
+ ['#70eac3','M12 6h8c6 0 7 4 7 8v20c0 6 8 6 8 0v-6l-4-6 13-4-2 8v8c0 14-21 14-21 0V15c0-3-1-4-4-4h-5zM12 7 5 9v3l7-1M17 18h4m-4 6h4m-4 6h4M35 28l7-2']]
+const svg=(path,size=24)=>`<svg aria-hidden="true" viewBox="0 0 ${size} ${size}"><path d="${path}"/></svg>`
+const sourceHTML='<!doctype html>'+document.documentElement.outerHTML
+all('[data-icon]').forEach(item=>item.innerHTML=svg(icons[item.dataset.icon]))
+$('#styles').innerHTML=styles.map((name,index)=>`<button style="--color:${art[index][0]}">${svg(art[index][1],48)}${name}</button>`).join('')
+let current,song,track,context,gain,source,started,offset=0,request=0,notice,previousVolume=72
+const seek=$('#seek'),volume=$('#volume'),canvas=$('canvas'),pen=canvas.getContext('2d')
+function toast(text){$('#toast').textContent=text;clearTimeout(notice);notice=setTimeout(()=>$('#toast').textContent='',2600)}
+function clock(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
+function position(){return source?(context.currentTime-started)%song.duration:offset}
+function stop(){if(source){offset=position();source.stop();source.disconnect();source=null}$('#play').innerHTML=svg(icons.play);$('#play').ariaLabel='Play'}
+const previews=new Map()
+function samples(){
+ if(track)return track
+ const preview=fixtures[current.id]&&song.style===song.original
+ track=preview&&previews.get(current.id)||render(song)
+ if(preview)previews.set(current.id,track)
+ return track
+}
+async function prepare(id){
+ if(!window.Worker)return
+ const {graph}=await load(id)
+ const url=URL.createObjectURL(new Blob(['const rate='+rate+';'+render.toString()+';onmessage=event=>{const samples=render(event.data);postMessage(samples,[samples.buffer])}'],{type:'text/javascript'}))
+ const worker=new Worker(url)
+ const close=()=>{worker.terminate();URL.revokeObjectURL(url)}
+ worker.onerror=close
+ worker.onmessage=event=>{previews.set(id,event.data);close()}
+ worker.postMessage(score(id,graph))
+}
+for(const id of Object.keys(fixtures))prepare(id).catch(()=>{})
+function play(){
+ if(!song)return
+ try{
+ if(!context){context=new AudioContext();gain=context.createGain();gain.connect(context.destination);setVolume()}
+ context.resume().catch(()=>toast('Playback blocked. Tap play again.'))
+ const data=samples(),buffer=context.createBuffer(1,data.length,rate)
+ buffer.copyToChannel(data,0);source=context.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(gain);started=context.currentTime-offset;source.start(0,offset)
+ $('#play').innerHTML=svg(icons.pause);$('#play').ariaLabel='Pause'
+ }catch{stop();toast('Audio unavailable. Try another browser.')}
+}
+function jump(time){const running=!!source;stop();offset=time;if(running)play();update()}
+function select(remix){
+ if(!current)return
+ const running=!!source;stop();offset=0;track=null
+ song=score(current.id,current.graph,remix)
+ const {style,original,key,bpm,duration}=song
+ $('#number').textContent='#'+current.id;$('#number').style.fontSize=current.id.length>9?'16px':'';$('#mode').textContent=style===original?'ORIGINAL':'REMIX';$('#mode').classList.toggle('remixed',style!==original)
+ $('h1').textContent=styles[style];$('#tempo').textContent=bpm;$('#key').textContent=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][key]+(style===5?' Major':' Minor')
+ $('#original').disabled=original===style;all('#styles button').forEach((button,index)=>button.setAttribute('aria-pressed',index===style))
+ all('[data-id]').forEach(button=>button.classList.toggle('active',button.dataset.id===current.id))
+ $('#duration').textContent=clock(duration);seek.max=duration
+ const {inputs,outputs,nand,latch,edges}=current.graph
+ $('#stats').innerHTML=Object.entries({Inputs:inputs,Outputs:outputs,NAND:nand,Latches:latch,Edges:edges.length}).map(([label,value])=>`<div>${label}<b>${value}</b></div>`).join('')
+ const params=new URLSearchParams({id:current.id});if(style!==original)params.set('remix',style)
+ try{history.replaceState(null,'',location.pathname+'?'+params)}catch{}
+ if(running)play();update();draw()
+}
+async function generate(raw,remix){
+ const serial=++request,id=raw.trim(),error=$('#error');$('#token').value=raw;error.textContent='';$('#generate').lastChild.textContent='Generate'
+ if(!validId(id)){error.textContent='Enter a whole token ID using digits only, such as 990.';return}
+ $('#generate').lastChild.textContent='Loading…'
+ try{const result=await load(id);if(serial!==request)return
+ current={...result,id};$('#token').value=id;select(remix)
+ }catch(problem){if(serial===request)error.textContent=`Could not verify token #${id}. ${/^(Source returned|Incorrect ID|Invalid |SHA-256)/.test(problem.message)?problem.message+'.':'Check your connection or try again.'} Try #990 or #965 offline.`}
+ finally{if(serial===request)$('#generate').lastChild.textContent='Generate'}
+}
+$('form').onsubmit=event=>{event.preventDefault();generate($('#token').value)}
+all('[data-id]').forEach(button=>button.onclick=()=>generate(button.dataset.id))
+all('#styles button').forEach((button,index)=>button.onclick=()=>select(index))
+$('#original').onclick=()=>select();$('#play').onclick=()=>source?stop():play();$('#restart').onclick=()=>jump(0)
+seek.oninput=()=>jump(+seek.value)
+function setVolume(){const level=+volume.value;if(gain)gain.gain.setTargetAtTime(level/100,context.currentTime,.01);volume.style.setProperty('--value',level+'%');$('#mute').innerHTML=svg(level?icons.sound:icons.mute);$('#mute').ariaLabel=level?'Mute':'Unmute'}
+volume.oninput=setVolume;$('#mute').onclick=()=>{if(+volume.value){previousVolume=volume.value;volume.value=0}else volume.value=previousVolume;setVolume()};setVolume()
+function download(blob,extension){const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=`TapeMusic-${current.id}-${styles[song.style]}.${extension}`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+$('#wav').onclick=()=>{if(song)download(new Blob([wav(samples())],{type:'audio/wav'}),'wav')}
+$('#html').onclick=()=>{
+ if(!current)return
+ const data=current.sample?{[current.id]:current.sample}:{}
+ const html=sourceHTML.replace(/const embedded=[^;]*;/,()=>`const embedded=${JSON.stringify(data)};`).replace(/const initial=\[[^\]]*\]/,`const initial=['${current.id}',${song.style}]`)
+ download(new Blob([html],{type:'text/html'}),'html')
+}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Token link copied')}catch{prompt('Copy token link',location.href)}}
+function update(){if(!song)return;const time=position();seek.value=time;seek.style.setProperty('--value',time/song.duration*100+'%');$('#elapsed').textContent=clock(time)}
+function draw(){
+ if(!song)return
+ const width=canvas.clientWidth,height=canvas.clientHeight,ratio=Math.min(devicePixelRatio,2),mobile=width<570
+ if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);pen.setTransform(ratio,0,0,ratio,0,0)}
+ pen.clearRect(0,0,width,height)
+ const time=position(),phase=time*2.2,origin=mobile?-width*.1:width*.347,span=width-origin,baseline=mobile?196:145,scale=mobile?.54:1
+ let energy=0
+ if(track&&source){const index=Math.floor(time*rate);for(let step=0;step<512;step+=4)energy+=Math.abs(track[(index+step)%track.length])/128}
+ pen.fillStyle='#86baff0c';for(let left=0;left<width;left+=32)pen.fillRect(left,0,1,height);for(let top=0;top<height;top+=32)pen.fillRect(0,top,width,1)
+ const grad=pen.createLinearGradient(origin,0,width,0)
+ for(const [point,color] of [[0,'#65ffd100'],[.18,'#62ffcf'],[.41,'#41f4ff'],[.58,'#887eff'],[.77,'#ff54c6'],[1,'#ff438f']])grad.addColorStop(point,color)
+ for(const [point,color] of [[.34,'#00ffdd25'],[.64,'#736bff23'],[.83,'#ff298a27']]){const left=origin+span*point,glow=pen.createRadialGradient(left,baseline,0,left,baseline,scale*139);glow.addColorStop(0,color);glow.addColorStop(1,'transparent');pen.fillStyle=glow;pen.fillRect(0,0,width,height)}
+ pen.fillStyle=grad
+ for(let star=1;star<650;star++){const point=(star*1.6180339)%1,size=star%7===0?1.6:.85;pen.globalAlpha=.2+.5*Math.abs(Math.sin(star+phase));pen.fillRect(origin+point*span,baseline+scale*(Math.sin(star*219.1)*Math.cos(star*8.6)*115-15),size,size)}
+ pen.strokeStyle=grad
+ const hill=value=>Math.exp(-value*value)
+ for(let row=0;row<54;row++){
+  const depth=row/53,drift=depth*.18+.018*Math.sin(phase),pulse=1+energy*.85
+  pen.beginPath();pen.lineWidth=row%5===0?1.25:.8;pen.globalAlpha=.35+.55*Math.sin(depth*2.9)
+  for(let column=0;column<=360;column++){
+   const point=column/360,shift=point-drift,wobble=Math.sin(shift*25+depth*4+phase+song.style*.4)
+   const peaks=hill((shift-.26)*10)*72+hill((shift-.58)*12)*109+hill((shift-.83)*13)*49
+   const heightAt=baseline+depth*73-19-(peaks*(1-depth*.53)*(1+.17*wobble)+wobble*11+Math.sin(point*40-depth*5+phase)*6+Math.cos(shift*67+phase)*3)*pulse
+   pen.lineTo(origin+point*span,baseline+(heightAt-baseline)*scale)
+  }
+  pen.stroke()
+ }
+ pen.globalAlpha=1
+}
+let last=0
+function frame(now){if(source&&now-last>32){last=now;update();draw()}requestAnimationFrame(frame)}
+window.onresize=draw;requestAnimationFrame(frame)
+const initial=['990',4]
+const query=new URLSearchParams(location.search),requested=query.get('id')??initial[0],mix=query.has('id')?query.get('remix'):initial[1]
+generate(requested,/^[0-5]$/.test(mix)?Number(mix):undefined)
+</script></body></html>
